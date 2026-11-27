@@ -15,9 +15,7 @@ const ManageBookings = () => {
         const res = await api.get('/bookings/landlord');
         setBookings(res.data);
       } catch (err) {
-        setError(
-          err.response?.data?.message || 'Failed to load bookings.'
-        );
+        setError(err.response?.data?.message || 'Failed to load bookings.');
       } finally {
         setLoading(false);
       }
@@ -30,8 +28,8 @@ const ManageBookings = () => {
     try {
       await api.patch(`/bookings/${bookingId}/status`, { status: newStatus });
       setBookings((prev) =>
-        prev.map((b) =>
-          b._id === bookingId ? { ...b, status: newStatus } : b
+        prev.map((booking) =>
+          booking._id === bookingId ? { ...booking, status: newStatus } : booking
         )
       );
     } catch (err) {
@@ -55,29 +53,17 @@ const ManageBookings = () => {
     <main className="manage-bookings-page">
       <h1 className="manage-bookings-title">Manage Bookings</h1>
 
-      {error && (
-        <div className="manage-bookings-error" role="alert">
-          {error}
-        </div>
-      )}
-
-      {actionError && (
-        <div className="manage-bookings-error" role="alert">
-          {actionError}
-        </div>
-      )}
+      {error && <div className="manage-bookings-error" role="alert">{error}</div>}
+      {actionError && <div className="manage-bookings-error" role="alert">{actionError}</div>}
 
       {!error && bookings.length === 0 && (
-        <p className="manage-bookings-empty">
-          No booking requests yet.
-        </p>
+        <p className="manage-bookings-empty">No booking requests yet.</p>
       )}
 
       {bookings.length > 0 && (
         <ul className="manage-bookings-list" role="list">
           {bookings.map((booking) => (
             <li key={booking._id} className="manage-bookings-card">
-              {/* Header row: property title + status badge */}
               <div className="manage-bookings-card__header">
                 <h2 className="manage-bookings-card__property">
                   {booking.property?.title ?? 'Unknown Property'}
@@ -85,7 +71,6 @@ const ManageBookings = () => {
                 <BookingStatusBadge status={booking.status} />
               </div>
 
-              {/* Booking details */}
               <dl className="manage-bookings-card__details">
                 <div className="manage-bookings-card__detail-row">
                   <dt>Renter</dt>
@@ -94,8 +79,8 @@ const ManageBookings = () => {
                 <div className="manage-bookings-card__detail-row">
                   <dt>Move-in Date</dt>
                   <dd>
-                    {booking.startDate
-                      ? new Date(booking.startDate).toLocaleDateString()
+                    {booking.moveInDate
+                      ? new Date(booking.moveInDate).toLocaleDateString()
                       : '—'}
                   </dd>
                 </div>
@@ -109,7 +94,6 @@ const ManageBookings = () => {
                 </div>
               </dl>
 
-              {/* Approve / Reject actions — only for pending bookings */}
               {booking.status === 'pending' && (
                 <div className="manage-bookings-card__actions">
                   <button

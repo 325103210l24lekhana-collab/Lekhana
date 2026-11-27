@@ -1,31 +1,31 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL });
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || '/api',
+});
 
-// --- Request interceptor: attach Bearer token ---
+// Attach the current session token to API requests.
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('hhToken');
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
-// --- Module-level logout handler ---
-// AuthContext registers its logout() via setLogoutHandler() inside a useEffect.
-// This avoids importing React context into a plain JS module (no circular deps).
-let _logoutHandler = null;
+// AuthContext registers its logout callback without creating a circular import.
+let logoutHandler = null;
 
-export const setLogoutHandler = (fn) => {
-  _logoutHandler = fn;
+export const setLogoutHandler = (handler) => {
+  logoutHandler = handler;
 };
 
-// --- Response interceptor: handle 401 globally ---
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      if (_logoutHandler) _logoutHandler();
-      // Redirect to login; use window.location so this works outside React tree
-      window.location.href = '/login';
+      if (logoutHandler) logoutHandler();
+      if (window.location.pathname !== '/login') {
+        window.location.assign('/login');
+      }
     }
     return Promise.reject(error);
   }
