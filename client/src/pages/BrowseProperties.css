@@ -1,0 +1,118 @@
+/* ── BrowseProperties page ──────────────────────────────────────── */
+.browse-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  min-height: calc(100vh - 60px);
+}
+
+/* ── Page header ─────────────────────────────────────────────────── */
+.browse-page__header {
+  margin-bottom: 1.75rem;
+}
+
+.browse-page__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+}
+
+/* ── Filter bar ──────────────────────────────────────────────────── */
+.browse-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.browse-filters__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.browse-filters__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.browse-filters__input {
+  width: 100%;
+  max-width: 300px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #1a1a1a;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+
+.browse-filters__input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ── States ──────────────────────────────────────────────────────── */
+.browse-loading {
+  color: #555;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.browse-error {
+  background: #fff0f0;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  color: #c0392b;
+  padding: 0.625rem 0.875rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.browse-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #555;
+}
+
+.browse-empty__hint {
+  font-size: 0.875rem;
+  color: #888;
+  margin-top: 0.5rem;
+}
+
+/* ── Property grid ───────────────────────────────────────────────── */
+.browse-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (min-width: 480px) {
+  .browse-filters {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 769px) {
+  .browse-page__title {
+    font-size: 1.75rem;
+  }
+
+  .browse-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1201px) {
+  .browse-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

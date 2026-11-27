@@ -1,7 +1,22 @@
+# Dependencies
 node_modules/
+
+# Environment variables
 .env
-.env.*
-!.env.example
+
+# Build output
 dist/
-coverage/
+build/
+
+# VS Code
+.vscode/
+
+# Kiro
+.kiro/
+
+# OS files
 .DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*

@@ -1,0 +1,89 @@
+/* ── AddProperty page ───────────────────────────────────────────── */
+.add-property-page {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+  min-height: calc(100vh - 60px);
+  background-color: #f9f9f9;
+}
+
+.add-property-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.add-property-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: #1a1a1a;
+}
+
+/* ── Feedback banners ────────────────────────────────────────────── */
+.add-property-error {
+  background: #fff0f0;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  color: #c0392b;
+  padding: 0.625rem 0.875rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.add-property-success {
+  background: #f0fff4;
+  border: 1px solid #9ae6b4;
+  border-radius: 4px;
+  color: #276749;
+  padding: 0.625rem 0.875rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ── Textarea ────────────────────────────────────────────────────── */
+.add-property-textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #1a1a1a;
+  background: #fff;
+  resize: vertical;
+  min-height: 100px;
+  transition: border-color 0.15s;
+  font-family: inherit;
+}
+
+.add-property-textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ── File input ──────────────────────────────────────────────────── */
+.add-property-file-input {
+  width: 100%;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.add-property-file-count {
+  font-size: 0.85rem;
+  color: #555;
+  margin-top: 0.25rem;
+}
+
+/* ── Tablet and up ───────────────────────────────────────────────── */
+@media (min-width: 640px) {
+  .add-property-card {
+    padding: 2.5rem;
+  }
+}

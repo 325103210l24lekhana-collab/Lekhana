@@ -1,0 +1,235 @@
+/* ── MyListings page ────────────────────────────────────────────── */
+.my-listings-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  min-height: calc(100vh - 60px);
+}
+
+/* ── Header row ──────────────────────────────────────────────────── */
+.my-listings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.my-listings-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.my-listings-add-btn {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.my-listings-add-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ── States ──────────────────────────────────────────────────────── */
+.my-listings-loading {
+  color: #555;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.my-listings-error {
+  background: #fff0f0;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  color: #c0392b;
+  padding: 0.625rem 0.875rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.my-listings-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  color: #555;
+  text-align: center;
+}
+
+.my-listings-cta {
+  display: inline-block;
+  padding: 0.625rem 1.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.my-listings-cta:hover {
+  background: #1d4ed8;
+}
+
+/* ── Listing list & items ────────────────────────────────────────── */
+.my-listings-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.my-listings-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  flex-wrap: wrap;
+}
+
+/* ── Thumbnail ───────────────────────────────────────────────────── */
+.my-listings-item__thumb {
+  flex-shrink: 0;
+  width: 80px;
+  height: 60px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e9ecef;
+}
+
+.my-listings-item__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.my-listings-item__no-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #888;
+}
+
+/* ── Info ────────────────────────────────────────────────────────── */
+.my-listings-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-listings-item__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.my-listings-item__city {
+  font-size: 0.875rem;
+  color: #555;
+  margin-bottom: 0.2rem;
+}
+
+.my-listings-item__price-amount {
+  font-weight: 700;
+  color: #1e3a5f;
+}
+
+.my-listings-item__price-period {
+  color: #777;
+  font-size: 0.875rem;
+}
+
+/* ── Action buttons ──────────────────────────────────────────────── */
+.my-listings-item__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.my-listings-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.375rem 0.875rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.my-listings-btn--edit {
+  background: #ebf5ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.my-listings-btn--edit:hover {
+  background: #dbeafe;
+}
+
+.my-listings-btn--delete {
+  background: #fff0f0;
+  color: #c0392b;
+  border: 1px solid #f5c6cb;
+}
+
+.my-listings-btn--delete:hover {
+  background: #fee2e2;
+}
+
+.my-listings-btn--bookings {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.my-listings-btn--bookings:hover {
+  background: #dcfce7;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .my-listings-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .my-listings-item__thumb {
+    width: 100%;
+    height: 140px;
+  }
+
+  .my-listings-item__actions {
+    width: 100%;
+  }
+
+  .my-listings-btn {
+    flex: 1;
+    text-align: center;
+  }
+}

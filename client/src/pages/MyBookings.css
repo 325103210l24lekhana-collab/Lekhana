@@ -1,0 +1,111 @@
+/* ── MyBookings page ────────────────────────────────────────────── */
+.my-bookings-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  min-height: calc(100vh - 60px);
+}
+
+.my-bookings-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+}
+
+/* ── States ──────────────────────────────────────────────────────── */
+.my-bookings-loading {
+  color: #555;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.my-bookings-error {
+  background: #fff0f0;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  color: #c0392b;
+  padding: 0.625rem 0.875rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.my-bookings-empty {
+  color: #555;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+/* ── Booking list ────────────────────────────────────────────────── */
+.my-bookings-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Booking card ────────────────────────────────────────────────── */
+.my-bookings-card {
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.my-bookings-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.875rem;
+}
+
+.my-bookings-card__property {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  flex: 1;
+}
+
+/* ── Details definition list ─────────────────────────────────────── */
+.my-bookings-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.my-bookings-card__detail-row {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.my-bookings-card__detail-row dt {
+  font-weight: 600;
+  color: #555;
+  min-width: 100px;
+}
+
+.my-bookings-card__detail-row dd {
+  color: #1a1a1a;
+  margin: 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (min-width: 640px) {
+  .my-bookings-card__details {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .my-bookings-title {
+    font-size: 1.75rem;
+  }
+}

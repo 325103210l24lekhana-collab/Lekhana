@@ -1,0 +1,127 @@
+/* ── ImageGallery ────────────────────────────────────────────────── */
+.image-gallery {
+  width: 100%;
+  user-select: none;
+}
+
+/* Empty state */
+.image-gallery--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: #e9ecef;
+  border-radius: 8px;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.image-gallery__empty-text {
+  font-size: 0.875rem;
+  color: #888;
+}
+
+/* ── Viewport (image container with overlaid controls) ───────────── */
+.image-gallery__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9ecef;
+}
+
+.image-gallery__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Prev / Next buttons ─────────────────────────────────────────── */
+.image-gallery__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: background 0.15s, transform 0.15s;
+  z-index: 1;
+}
+
+.image-gallery__btn:hover,
+.image-gallery__btn:focus-visible {
+  background: #fff;
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.image-gallery__btn--prev {
+  left: 0.5rem;
+}
+
+.image-gallery__btn--next {
+  right: 0.5rem;
+}
+
+.image-gallery__btn svg {
+  width: 22px;
+  height: 22px;
+  fill: #1a1a1a;
+  pointer-events: none;
+}
+
+/* ── Dot indicators ──────────────────────────────────────────────── */
+.image-gallery__dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.image-gallery__dot {
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  min-height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: #ccc;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+/* Touch-target wrapper — the button is visually 10px but semantically larger */
+.image-gallery__dot:hover,
+.image-gallery__dot:focus-visible {
+  background: #2563eb;
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.image-gallery__dot--active {
+  background: #2563eb;
+  transform: scale(1.25);
+}
+
+/* ── Counter ─────────────────────────────────────────────────────── */
+.image-gallery__counter {
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #777;
+  margin-top: 0.375rem;
+}

@@ -1,0 +1,68 @@
+/* ── Favorites page ─────────────────────────────────────────────── */
+.favorites-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  min-height: calc(100vh - 60px);
+}
+
+.favorites-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+}
+
+/* ── States ──────────────────────────────────────────────────────── */
+.favorites-loading {
+  color: #555;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.favorites-error {
+  background: #fff0f0;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  color: #c0392b;
+  padding: 0.625rem 0.875rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.favorites-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #555;
+}
+
+.favorites-empty__hint {
+  font-size: 0.875rem;
+  color: #888;
+  margin-top: 0.5rem;
+}
+
+/* ── Grid ────────────────────────────────────────────────────────── */
+.favorites-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (min-width: 769px) {
+  .favorites-title {
+    font-size: 1.75rem;
+  }
+
+  .favorites-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1201px) {
+  .favorites-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
