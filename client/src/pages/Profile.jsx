@@ -57,7 +57,6 @@ const Profile = () => {
             autoComplete="tel"
             inputMode="tel"
             placeholder="+91 98765 43210"
-            pattern="\\+?[0-9\\s()\\-]{7,20}"
             required
             value={phone}
             onChange={(event) => { setPhone(event.target.value); setSuccess(''); }}
