@@ -11,9 +11,15 @@ const ManageBookings = () => {
   const [updatingId, setUpdatingId] = useState('');
 
   const fetchBookings = useCallback(async () => {
-    try { const res = await api.get('/bookings/landlord'); setBookings(res.data); }
-    catch (err) { setError(err.response?.data?.message || 'Failed to load bookings.'); }
-    finally { setLoading(false); }
+    try {
+      const res = await api.get('/bookings/landlord');
+      setBookings(res.data);
+      setError('');
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to load bookings.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => { fetchBookings(); }, [fetchBookings]);
@@ -45,11 +51,10 @@ const ManageBookings = () => {
           <div className="manage-bookings-card__detail-row"><dt>End Date</dt><dd>{booking.endDate ? new Date(booking.endDate).toLocaleDateString() : '—'}</dd></div>
         </dl>
         {booking.status === 'approved' && <section className="booking-contact">
-          <h3>Renter Contact Details</h3>
-          <p>Email: {booking.renter?.email ? <a href={`mailto:${booking.renter.email}`}>{booking.renter.email}</a> : 'Not provided'}</p>
+          <h3>Renter Contact Number</h3>
           <p>Phone: {booking.renter?.phone ? <a href={`tel:${booking.renter.phone}`}>{booking.renter.phone}</a> : 'Not provided'}</p>
         </section>}
-        {booking.status !== 'approved' && <p className="booking-contact-note">Renter contact details are hidden until you approve this request.</p>}
+        {booking.status !== 'approved' && <p className="booking-contact-note">Renter contact number is hidden until you approve this request.</p>}
         {booking.status === 'pending' && <div className="manage-bookings-card__actions">
           <button type="button" className="manage-bookings-btn manage-bookings-btn--approve" disabled={updatingId === booking._id} onClick={() => updateStatus(booking._id, 'approved')}>{updatingId === booking._id ? 'Updating…' : 'Approve'}</button>
           <button type="button" className="manage-bookings-btn manage-bookings-btn--reject" disabled={updatingId === booking._id} onClick={() => updateStatus(booking._id, 'rejected')}>Reject</button>
