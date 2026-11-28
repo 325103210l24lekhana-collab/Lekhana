@@ -1,0 +1,14 @@
+.profile-page { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 3rem; min-height: calc(100vh - 60px); }
+.profile-card { background: #fff; border: 1px solid #e2e2e2; border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.profile-card h1 { font-size: 1.6rem; margin-bottom: .5rem; }
+.profile-intro, .profile-note { color: #555; font-size: .92rem; margin-bottom: 1.25rem; }
+.profile-card form { display: flex; flex-direction: column; gap: .55rem; }
+.profile-card label { font-weight: 600; font-size: .9rem; }
+.profile-card input { width: 100%; border: 1px solid #ccc; border-radius: 5px; padding: .6rem .75rem; margin-bottom: .65rem; }
+.profile-card input:focus { outline: 2px solid rgba(37,99,235,.2); border-color: #2563eb; }
+.profile-note { margin: 0; font-size: .82rem; }
+.profile-card button { margin-top: .5rem; border: 0; border-radius: 5px; padding: .7rem 1rem; color: #fff; background: #2563eb; font-weight: 600; cursor: pointer; }
+.profile-card button:disabled { opacity: .65; cursor: wait; }
+.profile-message { padding: .7rem .85rem; border-radius: 5px; margin: 1rem 0; font-size: .9rem; }
+.profile-message--error { color: #991b1b; background: #fee2e2; }
+.profile-message--success { color: #065f46; background: #d1fae5; }
