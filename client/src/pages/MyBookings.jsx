@@ -37,11 +37,10 @@ const MyBookings = () => {
               {booking.property?.price != null && <div className="my-bookings-card__detail-row"><dt>Rent</dt><dd>₹{booking.property.price.toLocaleString('en-IN')} / month</dd></div>}
             </dl>
             {booking.status === 'approved' && <section className="booking-contact">
-              <h3>Landlord Contact Details</h3>
-              <p>Email: {landlord?.email ? <a href={`mailto:${landlord.email}`}>{landlord.email}</a> : 'Not provided'}</p>
+              <h3>Landlord Contact Number</h3>
               <p>Phone: {landlord?.phone ? <a href={`tel:${landlord.phone}`}>{landlord.phone}</a> : 'Not provided'}</p>
             </section>}
-            {booking.status !== 'approved' && <p className="booking-contact-note">Landlord contact details will appear here if your request is approved.</p>}
+            {booking.status !== 'approved' && <p className="booking-contact-note">Landlord contact number will appear here if your request is approved.</p>}
           </li>;
         })}
       </ul>}
