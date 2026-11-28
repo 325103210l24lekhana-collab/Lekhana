@@ -9,19 +9,11 @@ const protect = async (req, res, next) => {
 
   try {
     const decoded = jwt.verify(header.split(' ')[1], process.env.JWT_SECRET);
-
     req.user = await User.findById(decoded.id).select('-password');
-
-    console.log("========== AUTH ==========");
-    console.log(req.user);
-
-    if (!req.user)
-      return res.status(401).json({ message: 'User not found' });
-
-    next();
+    if (!req.user) return res.status(401).json({ message: 'User not found' });
+    return next();
   } catch (err) {
-    console.log(err);
-    res.status(401).json({ message: 'Invalid token' });
+    return res.status(401).json({ message: 'Invalid token' });
   }
 };
 
