@@ -33,13 +33,13 @@ const createBooking = async (req, res) => {
   return res.status(201).json(booking);
 };
 
-// @desc Get renter bookings; reveal landlord contact only for approved bookings.
+// @desc Get renter bookings; reveal landlord phone only for approved bookings.
 const getMyBookings = async (req, res) => {
   const bookings = await Booking.find({ renter: req.user._id })
     .populate({
       path: 'property',
       select: 'title city price landlord',
-      populate: { path: 'landlord', select: 'name email phone' },
+      populate: { path: 'landlord', select: 'name phone' },
     });
 
   const safeBookings = bookings.map((booking) => {
@@ -52,12 +52,12 @@ const getMyBookings = async (req, res) => {
   return res.json(safeBookings);
 };
 
-// @desc Get landlord bookings; reveal renter contact only for approved bookings.
+// @desc Get landlord bookings; reveal renter phone only for approved bookings.
 const getLandlordBookings = async (req, res) => {
   const properties = await Property.find({ landlord: req.user._id }).select('_id');
   const propertyIds = properties.map((property) => property._id);
   const bookings = await Booking.find({ property: { $in: propertyIds } })
-    .populate('renter', 'name email phone')
+    .populate('renter', 'name phone')
     .populate('property', 'title');
 
   const safeBookings = bookings.map((booking) => {
