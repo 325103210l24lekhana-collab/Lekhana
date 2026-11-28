@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
-import { useAuth } from '../context/AuthContext';
 import './Profile.css';
 
 const Profile = () => {
-  const { updateUser } = useAuth();
-  const [form, setForm] = useState({ email: '', phone: '' });
+  const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -15,9 +13,9 @@ const Profile = () => {
     const loadProfile = async () => {
       try {
         const { data } = await api.get('/users/me');
-        setForm({ email: data.email || '', phone: data.phone || '' });
+        setPhone(data.phone || '');
       } catch (err) {
-        setError(err.response?.data?.message || 'Unable to load your profile.');
+        setError(err.response?.data?.message || 'Unable to load your contact number.');
       } finally {
         setLoading(false);
       }
@@ -25,23 +23,17 @@ const Profile = () => {
     loadProfile();
   }, []);
 
-  const handleChange = (event) => {
-    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
-    setSuccess('');
-  };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
     setSuccess('');
     setSaving(true);
     try {
-      const { data } = await api.patch('/users/me', form);
-      updateUser(data.user);
-      setForm({ email: data.user.email, phone: data.user.phone || '' });
-      setSuccess('Your contact details have been saved.');
+      const { data } = await api.patch('/users/me', { phone });
+      setPhone(data.phone || '');
+      setSuccess('Your contact number has been saved.');
     } catch (err) {
-      setError(err.response?.data?.message || 'Unable to save your profile.');
+      setError(err.response?.data?.message || 'Unable to save your contact number.');
     } finally {
       setSaving(false);
     }
@@ -53,16 +45,24 @@ const Profile = () => {
     <main className="profile-page">
       <section className="profile-card">
         <h1>My Profile</h1>
-        <p className="profile-intro">Keep your contact details up to date. They are shared with the other party only after a booking is approved.</p>
+        <p className="profile-intro">Add or update your contact number. It is shared with the other party only after a booking is approved.</p>
         {error && <p className="profile-message profile-message--error" role="alert">{error}</p>}
         {success && <p className="profile-message profile-message--success" role="status">{success}</p>}
         <form onSubmit={handleSubmit}>
-          <label htmlFor="profile-email">Email address</label>
-          <input id="profile-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={handleChange} />
-          <label htmlFor="profile-phone">Phone number</label>
-          <input id="profile-phone" name="phone" type="tel" autoComplete="tel" placeholder="+91 98765 43210" value={form.phone} onChange={handleChange} />
-          <p className="profile-note">Your email is also your login ID. If you change it, use the new email next time you log in.</p>
-          <button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save Contact Details'}</button>
+          <label htmlFor="profile-phone">Contact number</label>
+          <input
+            id="profile-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="+91 98765 43210"
+            pattern="\\+?[0-9\\s()\\-]{7,20}"
+            required
+            value={phone}
+            onChange={(event) => { setPhone(event.target.value); setSuccess(''); }}
+          />
+          <button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save Contact Number'}</button>
         </form>
       </section>
     </main>
