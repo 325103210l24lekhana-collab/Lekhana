@@ -14,20 +14,24 @@ export const AuthProvider = ({ children }) => {
     setUser(userData);
   };
 
+  const updateUser = (userData) => {
+    const updated = { ...user, ...userData };
+    localStorage.setItem('hhUser', JSON.stringify(updated));
+    setUser(updated);
+  };
+
   const logout = () => {
     localStorage.removeItem('hhUser');
     localStorage.removeItem('hhToken');
     setUser(null);
   };
 
-  // Register the logout handler with the Axios instance so the 401 interceptor
-  // can call it without importing React context directly (avoids circular deps).
   useEffect(() => {
     setLogoutHandler(logout);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
