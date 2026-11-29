@@ -8,18 +8,13 @@ const {
   getMyBookings,
   getLandlordBookings,
   updateBookingStatus,
+  confirmBooking,
 } = require('../controllers/bookingController');
 
-// POST /api/bookings — renter submits a booking request
 router.post('/', protect, requireRole('renter'), createBooking);
-
-// GET /api/bookings/mine — renter views their own bookings
 router.get('/mine', protect, requireRole('renter'), getMyBookings);
-
-// GET /api/bookings/landlord — landlord views all bookings for their properties
 router.get('/landlord', protect, requireRole('landlord'), getLandlordBookings);
-
-// PATCH /api/bookings/:id/status — landlord approves or rejects a booking
 router.patch('/:id/status', protect, requireRole('landlord'), updateBookingStatus);
+router.patch('/:id/confirm', protect, requireRole('renter'), confirmBooking);
 
 module.exports = router;
