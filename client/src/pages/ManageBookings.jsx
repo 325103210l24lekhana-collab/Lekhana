@@ -32,7 +32,9 @@ const ManageBookings = () => {
       await fetchBookings();
     } catch (err) {
       setActionError(err.response?.data?.message || `Failed to ${newStatus} booking.`);
-    } finally { setUpdatingId(''); }
+    } finally {
+      setUpdatingId('');
+    }
   };
 
   if (loading) return <main className="manage-bookings-page"><p className="manage-bookings-loading" aria-live="polite">Loading bookings…</p></main>;
@@ -54,8 +56,9 @@ const ManageBookings = () => {
           <h3>Renter Contact Number</h3>
           <p>Phone: {booking.renter?.phone ? <a href={`tel:${booking.renter.phone}`}>{booking.renter.phone}</a> : 'Not provided'}</p>
         </section>}
-        {booking.status !== 'approved' && <p className="booking-contact-note">Renter contact number is hidden until you approve this request.</p>}
-        {booking.status === 'pending' && <div className="manage-bookings-card__actions">
+        {booking.status === 'pending' && booking.landlordApproved && <p className="booking-contact-note">You approved this request. Waiting for the renter's confirmation; contact number remains hidden.</p>}
+        {booking.status === 'pending' && !booking.landlordApproved && <p className="booking-contact-note">Renter contact number remains hidden until both sides approve.</p>}
+        {booking.status === 'pending' && !booking.landlordApproved && <div className="manage-bookings-card__actions">
           <button type="button" className="manage-bookings-btn manage-bookings-btn--approve" disabled={updatingId === booking._id} onClick={() => updateStatus(booking._id, 'approved')}>{updatingId === booking._id ? 'Updating…' : 'Approve'}</button>
           <button type="button" className="manage-bookings-btn manage-bookings-btn--reject" disabled={updatingId === booking._id} onClick={() => updateStatus(booking._id, 'rejected')}>Reject</button>
         </div>}
