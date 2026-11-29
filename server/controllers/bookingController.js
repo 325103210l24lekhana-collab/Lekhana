@@ -42,7 +42,11 @@ const getMyBookings = async (req, res) => {
 
   const safeBookings = bookings.map((booking) => {
     const item = booking.toObject();
-    if (item.status !== 'approved' && item.property?.landlord) {
+    // Legacy records may have status='approved' but no two-party approvals.
+    // Treat them as pending and never reveal a phone unless both flags are true.
+    const fullyApproved = item.status !== 'rejected' && item.renterApproved === true && item.landlordApproved === true;
+    if (item.status !== 'rejected' && !fullyApproved) item.status = 'pending';
+    if (!fullyApproved && item.property?.landlord) {
       item.property.landlord = { _id: item.property.landlord._id, name: item.property.landlord.name };
     }
     return item;
@@ -59,7 +63,10 @@ const getLandlordBookings = async (req, res) => {
 
   const safeBookings = bookings.map((booking) => {
     const item = booking.toObject();
-    if (item.status !== 'approved' && item.renter) {
+    // Legacy records may have status='approved' but no two-party approvals.
+    const fullyApproved = item.status !== 'rejected' && item.renterApproved === true && item.landlordApproved === true;
+    if (item.status !== 'rejected' && !fullyApproved) item.status = 'pending';
+    if (!fullyApproved && item.renter) {
       item.renter = { _id: item.renter._id, name: item.renter.name };
     }
     return item;
