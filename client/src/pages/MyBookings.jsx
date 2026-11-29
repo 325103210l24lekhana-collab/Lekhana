@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import api from '../api/axios';
 import BookingStatusBadge from '../components/BookingStatusBadge';
 import './MyBookings.css';
@@ -7,15 +7,34 @@ const MyBookings = () => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [confirmingId, setConfirmingId] = useState('');
 
-  useEffect(() => {
-    const fetchBookings = async () => {
-      try { const res = await api.get('/bookings/mine'); setBookings(res.data); }
-      catch (err) { setError(err.response?.data?.message || 'Failed to load your bookings.'); }
-      finally { setLoading(false); }
-    };
-    fetchBookings();
+  const fetchBookings = useCallback(async () => {
+    try {
+      const res = await api.get('/bookings/mine');
+      setBookings(res.data);
+      setError('');
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to load your bookings.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => { fetchBookings(); }, [fetchBookings]);
+
+  const confirmBooking = async (bookingId) => {
+    setConfirmingId(bookingId);
+    setError('');
+    try {
+      await api.patch(`/bookings/${bookingId}/confirm`);
+      await fetchBookings();
+    } catch (err) {
+      setError(err.response?.data?.message || 'Unable to confirm this booking.');
+    } finally {
+      setConfirmingId('');
+    }
+  };
 
   const formatDate = (value) => value ? new Date(value).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
   if (loading) return <main className="my-bookings-page"><p className="my-bookings-loading" aria-live="polite">Loading your bookings…</p></main>;
@@ -38,9 +57,14 @@ const MyBookings = () => {
             </dl>
             {booking.status === 'approved' && <section className="booking-contact">
               <h3>Landlord Contact Number</h3>
-              <p>Phone: {landlord?.phone ? <a href={`tel:${landlord.phone}`}>{landlord.phone}</a> : 'Not provided'}</p>
+              <p>Phone: {booking.property?.landlord?.phone ? <a href={`tel:${booking.property.landlord.phone}`}>{booking.property.landlord.phone}</a> : 'Not provided'}</p>
             </section>}
-            {booking.status !== 'approved' && <p className="booking-contact-note">Landlord contact number will appear here if your request is approved.</p>}
+            {booking.status === 'pending' && booking.landlordApproved && <section className="booking-contact-note">
+              <p>The landlord approved this request. Confirm it to complete approval and reveal the contact number.</p>
+              <button type="button" disabled={confirmingId === booking._id} onClick={() => confirmBooking(booking._id)}>{confirmingId === booking._id ? 'Confirming…' : 'Confirm Booking'}</button>
+            </section>}
+            {booking.status === 'pending' && !booking.landlordApproved && <p className="booking-contact-note">Waiting for the landlord's approval. Contact numbers stay hidden until both sides approve.</p>}
+            {booking.status === 'rejected' && <p className="booking-contact-note">This booking was rejected. Contact numbers remain hidden.</p>}
           </li>;
         })}
       </ul>}
