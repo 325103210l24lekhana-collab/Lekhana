@@ -14,6 +14,8 @@ const BookingSchema = new mongoose.Schema(
     },
     moveInDate: { type: Date, required: true },
     endDate: { type: Date, required: true },
+    renterApproved: { type: Boolean, default: false },
+    landlordApproved: { type: Boolean, default: false },
     status: {
       type: String,
       enum: ['pending', 'approved', 'rejected'],
