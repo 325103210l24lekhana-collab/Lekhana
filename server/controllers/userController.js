@@ -8,12 +8,14 @@ const getMyProfile = async (req, res) => {
 };
 
 const updateMyProfile = async (req, res) => {
-  const rawPhone = typeof req.body.phone === 'string' ? req.body.phone.trim() : '';
-  const phone = rawPhone.replace(/[ ()-]/g, '');
+  const rawPhone = typeof req.body?.phone === 'string' ? req.body.phone.trim() : '';
+  // Keep digits only for validation/storage; this accepts formats such as
+  // +91 98765-43210, (98765) 43210, and 9876543210.
+  const digits = rawPhone.replace(/\D/g, '');
+  const phone = rawPhone.startsWith('+') ? `+${digits}` : digits;
 
-  // Accept 7–15 digits, optionally prefixed with +.
-  if (!/^\+?\d{7,15}$/.test(phone)) {
-    return res.status(400).json({ message: 'Please enter a valid contact number (7–15 digits).' });
+  if (digits.length < 7 || digits.length > 15) {
+    return res.status(400).json({ message: 'Enter a contact number containing 7 to 15 digits.' });
   }
 
   const user = await User.findByIdAndUpdate(
