@@ -1,12 +1,8 @@
 const Booking = require('../models/Booking');
 const Property = require('../models/Property');
 
-// @desc Submit a booking request (status always starts as 'pending')
-// @route POST /api/bookings
-// @access Protected (renter only)
 const createBooking = async (req, res) => {
   const { property, moveInDate, endDate } = req.body;
-
   if (!property || !moveInDate || !endDate) {
     return res.status(400).json({ message: 'property, moveInDate, and endDate are required' });
   }
@@ -28,12 +24,14 @@ const createBooking = async (req, res) => {
     renter: req.user._id,
     moveInDate: moveIn,
     endDate: end,
+    renterApproved: false,
+    landlordApproved: false,
     status: 'pending',
   });
   return res.status(201).json(booking);
 };
 
-// @desc Get renter bookings; reveal landlord phone only for approved bookings.
+// Contact numbers are populated only after BOTH parties have approved.
 const getMyBookings = async (req, res) => {
   const bookings = await Booking.find({ renter: req.user._id })
     .populate({
@@ -52,7 +50,6 @@ const getMyBookings = async (req, res) => {
   return res.json(safeBookings);
 };
 
-// @desc Get landlord bookings; reveal renter phone only for approved bookings.
 const getLandlordBookings = async (req, res) => {
   const properties = await Property.find({ landlord: req.user._id }).select('_id');
   const propertyIds = properties.map((property) => property._id);
@@ -70,7 +67,7 @@ const getLandlordBookings = async (req, res) => {
   return res.json(safeBookings);
 };
 
-// @desc Approve or reject a booking (landlord must own the booking's property)
+// Landlord approval is only one half of the approval process.
 const updateBookingStatus = async (req, res) => {
   const { status } = req.body;
   if (!['approved', 'rejected'].includes(status)) {
@@ -83,10 +80,32 @@ const updateBookingStatus = async (req, res) => {
   if (booking.property.landlord.toString() !== req.user._id.toString()) {
     return res.status(403).json({ message: 'Forbidden: you do not own this property' });
   }
+  if (booking.status === 'rejected') {
+    return res.status(400).json({ message: 'This booking has already been rejected.' });
+  }
 
-  booking.status = status;
-  const updatedBooking = await booking.save();
-  return res.json(updatedBooking);
+  if (status === 'rejected') {
+    booking.status = 'rejected';
+  } else {
+    booking.landlordApproved = true;
+    booking.status = booking.renterApproved ? 'approved' : 'pending';
+  }
+  return res.json(await booking.save());
 };
 
-module.exports = { createBooking, getMyBookings, getLandlordBookings, updateBookingStatus };
+// Renter gives the second approval after the landlord approves.
+const confirmBooking = async (req, res) => {
+  const booking = await Booking.findById(req.params.id);
+  if (!booking) return res.status(404).json({ message: 'Booking not found' });
+  if (booking.renter.toString() !== req.user._id.toString()) {
+    return res.status(403).json({ message: 'You can only confirm your own booking.' });
+  }
+  if (booking.status === 'rejected') {
+    return res.status(400).json({ message: 'This booking was rejected.' });
+  }
+  booking.renterApproved = true;
+  booking.status = booking.landlordApproved ? 'approved' : 'pending';
+  return res.json(await booking.save());
+};
+
+module.exports = { createBooking, getMyBookings, getLandlordBookings, updateBookingStatus, confirmBooking };
